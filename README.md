@@ -2,7 +2,7 @@ This is a [Next.js](https://nextjs.org) full‑stack form platform MVP.
 
 ## Version
 
-- Current: 1.2.0
+- Current: 1.3.0
 - See `CHANGELOG.md` for details
 
 ## Getting Started
@@ -23,6 +23,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser.
 
 Key pages:
 
+- Home: `/` — forms dashboard with create form flow
 - Builder: `/builder/[id]` — drag-and-drop builder and JSON editor, Save and Publish
 - Public form: `/f/[slug]` — renders the latest published version
 
@@ -39,7 +40,7 @@ API endpoints:
 Validation:
 
 - Client: required, email, number, regex pattern (in renderer)
-- Server: mirrors minimal validation on submit endpoint
+- Server: mirrors validation on submit endpoint with conditional visibility support
 
 Environment:
 

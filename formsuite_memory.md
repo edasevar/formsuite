@@ -218,6 +218,13 @@ flowchart LR
 
 Add new entries at the top. Keep entries small (mini-ADR style).
 
+### 2025-08-25 — Release 1.3.0 (Dashboard + enhanced validation)
+- Context: Improve user flow and ensure server-side validation respects conditional logic.
+- Decision: Add forms dashboard at home page and enhance server-side validation with conditional visibility.
+- Alternatives: Keep starter page; rely on client-only conditional logic.
+- Consequences: Better UX flow, more robust validation, dev user auto-creation for convenience.
+- Links: `CHANGELOG.md#1.3.0`, `src/app/page.tsx`, `src/app/api/forms/[id]/submit/route.ts`
+
 ### 2025-08-25 — Release 1.2.0 (DnD builder + validation)
 - Context: Improve builder UX and reduce invalid submissions.
 - Decision: Add drag-and-drop builder UI and introduce client/server validation.

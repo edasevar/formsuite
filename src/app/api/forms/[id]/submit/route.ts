@@ -10,14 +10,24 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
   });
   if (!form) return new NextResponse('Form not found', { status: 404 });
 
-  const version = form.versions[0]?.version ?? 1;
+  const version = form.versions[ 0 ]?.version ?? 1;
   const schema: any = form.versions[ 0 ]?.schema ?? { fields: [] };
-  
+
+  const shouldShow = (field: any) => {
+    if (!field?.showWhen || !Array.isArray(field.showWhen) || field.showWhen.length === 0) return true;
+    return field.showWhen.every((cond: any) => {
+      const v = answers?.[ cond.fieldId ];
+      if (cond.kind === 'equals') return v === cond.value;
+      if (cond.kind === 'notEmpty') return v != null && String(v).trim() !== '';
+      return true;
+    });
+  };
+
   // Minimal server-side validation to complement client validation
   const errors: Record<string, string> = {};
   for (const f of (schema.fields ?? [])) {
+    if (!shouldShow(f)) continue; // hidden fields are not validated
     const v = answers?.[ f.id ];
-    // TODO: evaluate showWhen server-side if needed
     if (f.required) {
       const empty = v == null || (Array.isArray(v) ? v.length === 0 : String(v).trim() === '');
       if (empty) { errors[ f.id ] = 'Required'; continue; }
@@ -42,7 +52,7 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Form-Id': form.id },
       body: JSON.stringify({ submissionId: sub.id, formId: form.id, version, answers }),
-    }).catch(() => {});
+    }).catch(() => { });
   }
 
   return NextResponse.json({ ok: true, submissionId: sub.id });
