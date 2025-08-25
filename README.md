@@ -1,4 +1,9 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+This is a [Next.js](https://nextjs.org) full‑stack form platform MVP.
+
+## Version
+
+- Current: 1.2.0
+- See `CHANGELOG.md` for details
 
 ## Getting Started
 
@@ -14,11 +19,42 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Key pages:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Builder: `/builder/[id]` — drag-and-drop builder and JSON editor, Save and Publish
+- Public form: `/f/[slug]` — renders the latest published version
+
+API endpoints:
+
+- `POST /api/forms` — create a form (ownerId, name, slug, schema)
+- `GET /api/forms` — list forms
+- `GET /api/forms/[id]` — get form with versions
+- `PUT /api/forms/[id]` — update form metadata (name, published)
+- `PUT /api/forms/[id]/schema` — save latest draft schema
+- `POST /api/forms/[id]/publish` — publish the latest draft as a new version
+- `POST /api/forms/[id]/submit` — create a submission (answers)
+
+Validation:
+
+- Client: required, email, number, regex pattern (in renderer)
+- Server: mirrors minimal validation on submit endpoint
+
+Environment:
+
+- `.env` → `DATABASE_URL="postgresql://postgres:pass@localhost:5432/formsuite?schema=public"`
+  - Start local Postgres via Docker:
+    - `docker run --name formsuite-pg -e POSTGRES_PASSWORD=pass -e POSTGRES_DB=formsuite -p 5432:5432 -d postgres:16`
+  - If port 5432 is used, change host port (e.g., `-p 5433:5432`) and update `DATABASE_URL`.
+
+Prisma:
+
+- `npx prisma validate`
+- `npx prisma migrate dev -n init`
+- `npx prisma generate`
+
+Form rendering: see `src/components/FormRenderer.tsx`.
 
 ## Learn More
 
